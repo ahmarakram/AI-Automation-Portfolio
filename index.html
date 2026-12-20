@@ -67,6 +67,8 @@ h1 em{font-style:normal;color:var(--lime)}
 .stat{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .stat b{font-family:'Space Grotesk';font-size:2rem;display:block;color:var(--lime)}
 .stat span{font-size:.86rem;color:var(--muted)}
+a.stat{display:block;transition:.25s}
+a.stat:hover{border-color:rgba(198,242,78,.4);transform:translateY(-3px)}
 
 /* section heads */
 .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
@@ -99,6 +101,7 @@ h1 em{font-style:normal;color:var(--lime)}
 .case dd{color:var(--muted)}
 .case .lnk{margin-top:auto;color:var(--lime);font-weight:600;font-size:.92rem}
 .case .lnk:hover{text-decoration:underline}
+.work .case:last-child:nth-child(odd){grid-column:span 2}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
@@ -154,6 +157,7 @@ footer{padding:56px 0 28px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tools span{font-size:.78rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--s2)}
 
+#fx{position:fixed;inset:0;pointer-events:none;z-index:45}
 .rv{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -168,6 +172,7 @@ footer{padding:56px 0 28px}
   .bento{grid-template-columns:repeat(2,1fr)}
   .c2,.c3,.c4{grid-column:span 2}
   .work{grid-template-columns:1fr}
+  .work .case:last-child:nth-child(odd){grid-column:auto}
   .steps{grid-template-columns:repeat(2,1fr)}
   .contact{padding:28px}
   section{padding:64px 0}
@@ -177,12 +182,13 @@ footer{padding:56px 0 28px}
 </head>
 <body>
 <div class="glow"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <nav>
   <div class="wrap">
     <a href="#top" class="brand"><i>A</i> Ahmar Akram</a>
     <div class="links">
-      <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-right">
       <a class="btn btn-p nav-cta" href="#contact">Work with me</a>
@@ -190,7 +196,7 @@ footer{padding:56px 0 28px}
     </div>
   </div>
   <div class="mobile-menu" id="mm">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#services">Services</a><a href="#results">Results</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
     <a href="https://www.linkedin.com/in/ahmarakram/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
 </nav>
@@ -228,13 +234,26 @@ footer{padding:56px 0 28px}
     <div class="sh rv"><span class="eyebrow">Services</span><h2>What I can do for your business</h2><p>Everything is handled by me personally. Each service can be a one-off project or an ongoing monthly job.</p></div>
     <div class="bento">
       <div class="card c4 rv"><div class="ico">🛒</div><h3>Store setup and management</h3><p>I set stores up and run them day to day, so you can focus on products and customers. I work on Shopify, WordPress/WooCommerce, Etsy and eBay.</p><ul><li>Listings, titles, tags, photos and descriptions written for each marketplace's search</li><li>Orders, inventory, pricing, returns and customer messages</li><li>Google Merchant Center, Search Console, GA4 and Meta Pixel connected</li></ul></div>
-      <div class="card c2 rv"><div class="ico">📣</div><h3>Digital marketing</h3><p>Social media, Meta and Google Ads, email and content, planned to bring in real customers.</p><ul><li>Facebook, Instagram, TikTok</li><li>Ad setup, tracking, reporting</li></ul></div>
+      <div class="card c2 rv"><div class="ico">📣</div><h3>Digital marketing and ads</h3><p>Social media and paid ads planned to bring in real customers, not just clicks.</p><ul><li>Meta Ads on Facebook and Instagram</li><li>Google Ads: Search, Shopping, YouTube</li><li>Pixel and Conversions API tracking</li><li>Content, retargeting and clear reports</li></ul></div>
       <div class="card c2 rv"><div class="ico">⚙️</div><h3>AI automation</h3><p>Connect the tools you already use so routine jobs run on their own.</p><ul><li>Order and lead follow-ups</li><li>Listing and data workflows</li><li>Content and reporting</li></ul></div>
       <div class="card c4 rv"><div class="ico">💻</div><h3>Websites, web apps and business systems</h3><p>I build websites, web apps, mobile apps and internal management systems, working with AI coding tools such as Claude, Codex and Antigravity. With 14 years in IT and nine of them in QA, I plan the workflow first and test it properly before it reaches you.</p><div class="tools"><span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>Dashboards</span><span>Management systems</span></div></div>
       <div class="card c2 rv"><div class="ico">🔎</div><h3>SEO, AEO and GEO</h3><p>Be found in Google and in AI answers: page structure, product content, FAQs and schema.</p></div>
       <div class="card c2 rv"><div class="ico">🎬</div><h3>YouTube and video</h3><p>Channel setup, AI-assisted video production, subtitles, thumbnails and publishing workflows.</p></div>
       <div class="card c2 rv"><div class="ico">🧪</div><h3>QA and site audits</h3><p>A tester's eye before customers see it: bugs, broken flows, speed and accessibility, in a clear report.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="results" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">Proven results</span><h2>Numbers you can check yourself</h2><p>These are real figures from accounts I run. Each one links to the public page, so you don't have to take my word for it.</p></div>
+    <div class="stats res rv">
+      <a class="stat" href="https://www.etsy.com/shop/RedSoulWorks" target="_blank" rel="noopener"><b>30 sales</b><span>on Etsy in the shop's first 4 months, rated 5.0 from 3 reviews ↗</span></a>
+      <a class="stat" href="https://www.etsy.com/shop/RedSoulWorks" target="_blank" rel="noopener"><b>123</b><span>Etsy listings written and optimised by me, across many categories ↗</span></a>
+      <a class="stat" href="https://www.youtube.com/@360sakoon" target="_blank" rel="noopener"><b>2.4K</b><span>subscribers on the 360 SAKOON YouTube channel I manage ↗</span></a>
+      <a class="stat" href="https://www.linkedin.com/in/ahmarakram/" target="_blank" rel="noopener"><b>14 yrs</b><span>in IT, including 9 in QA and 6 in Meta ads, listed on LinkedIn ↗</span></a>
+    </div>
+    <p class="small" style="margin-top:14px">I'm early in running this as a business, so I only show numbers I can point to. Client case studies will be added as they are delivered.</p>
   </div>
 </section>
 
@@ -258,8 +277,8 @@ footer{padding:56px 0 28px}
         <h3>RedSoulWorks on Etsy</h3>
         <dl>
           <div><dt>Problem</dt><dd>A new shop with no reviews has to win on search and presentation alone.</dd></div>
-          <div><dt>What I did</dt><dd>Built a repeatable pipeline: demand research, product design, listing images and short videos, then titles, 13 tags and descriptions written for Etsy search. The shop has around 70 listings.</dd></div>
-          <div><dt>Where it stands</dt><dd>Sales so far are low, so I'm now testing which niches convert. The lesson is that research should come before volume.</dd></div>
+          <div><dt>What I did</dt><dd>Built a repeatable pipeline: demand research, product design, listing images and short videos, then titles, 13 tags and descriptions written for Etsy search. The shop now has 123 listings.</dd></div>
+          <div><dt>Where it stands</dt><dd>30 sales and a 5.0 rating from 3 reviews in its first four months. These are early numbers, so I'm testing which niches convert and putting research before volume.</dd></div>
         </dl>
         <a class="lnk" href="https://www.etsy.com/shop/RedSoulWorks" target="_blank" rel="noopener">Visit the shop →</a>
       </article>
@@ -271,6 +290,16 @@ footer{padding:56px 0 28px}
           <div><dt>What I'm doing</dt><dd>Sourcing from a US distributor, tracking products in a research sheet, and pricing below Amazon with a planned 10 to 20% margin. Traffic is planned through SEO and Meta ads.</dd></div>
           <div><dt>Where it stands</dt><dd>Store and sourcing are being set up. No sales numbers to report yet.</dd></div>
         </dl>
+      </article>
+      <article class="case rv">
+        <div class="top"><span class="status live">Live channel</span><span class="small">YouTube · channel management</span></div>
+        <h3>360 SAKOON (YouTube)</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>A channel sharing the teachings of Wasif Ali Wasif had thousands of subscribers but was mostly archived lecture uploads with thin titles and descriptions and no clear structure.</dd></div>
+          <div><dt>What I did</dt><dd>Audited all 158 videos, reorganised the channel, added a Darbar playlist, rewrote titles and descriptions in Urdu and English, set upload defaults, and prepared clean-audio versions of old recordings.</dd></div>
+          <div><dt>Where it stands</dt><dd>2.4K subscribers and 22 public videos. It is a rebuild, so I'm not claiming growth figures yet.</dd></div>
+        </dl>
+        <a class="lnk" href="https://www.youtube.com/@360sakoon" target="_blank" rel="noopener">Visit the channel →</a>
       </article>
       <article class="case rv">
         <div class="top"><span class="status live">Live account</span><span class="small">eBay · US market</span></div>
@@ -334,6 +363,9 @@ footer{padding:56px 0 28px}
       <div class="vl">
         <a href="https://www.linkedin.com/in/ahmarakram/" target="_blank" rel="noopener"><span>LinkedIn</span><small>linkedin.com/in/ahmarakram ↗</small></a>
         <a href="https://www.etsy.com/shop/RedSoulWorks" target="_blank" rel="noopener"><span>Etsy shop</span><small>RedSoulWorks ↗</small></a>
+        <a href="https://www.youtube.com/@360sakoon" target="_blank" rel="noopener"><span>YouTube</span><small>@360sakoon ↗</small></a>
+        <a href="https://www.facebook.com/redsoulworks" target="_blank" rel="noopener"><span>Facebook page</span><small>Red Soul Works ↗</small></a>
+        <a href="https://www.pinterest.com/RedSoulWorks/" target="_blank" rel="noopener"><span>Pinterest</span><small>RedSoulWorks ↗</small></a>
         <a href="https://testing-ai-design-to-production-qa.vercel.app" target="_blank" rel="noopener"><span>Live QA tool</span><small>Design QA Cockpit ↗</small></a>
         <a href="mailto:ahmarakram26@gmail.com"><span>Email</span><small>ahmarakram26@gmail.com</small></a>
       </div>
@@ -384,11 +416,14 @@ footer{padding:56px 0 28px}
       </div>
       <div>
         <h4>Explore</h4>
-        <a href="#work">Selected work</a><a href="#process">How I work</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#results">Proven results</a><a href="#work">Selected work</a><a href="#process">How I work</a><a href="#about">About</a><a href="#contact">Contact</a>
       </div>
       <div>
         <h4>Connect</h4>
         <a href="https://www.linkedin.com/in/ahmarakram/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@360sakoon" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/redsoulworks" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.pinterest.com/RedSoulWorks/" target="_blank" rel="noopener">Pinterest</a>
         <a href="https://www.etsy.com/shop/RedSoulWorks" target="_blank" rel="noopener">Etsy shop</a>
         <a href="mailto:ahmarakram26@gmail.com">ahmarakram26@gmail.com</a>
         <a href="https://wa.me/923064444874" target="_blank" rel="noopener">WhatsApp</a>
@@ -401,6 +436,54 @@ footer{padding:56px 0 28px}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* cursor kinetic trail (desktop only, off for reduced motion) */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches)return;
+  const c=document.getElementById('fx'),x=c.getContext('2d');
+  let w,h,dpr=Math.min(window.devicePixelRatio||1,2);
+  function rs(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  rs();addEventListener('resize',rs);
+  const P=[],R=[];let mx=-200,my=-200,px=mx,py=my,gx=mx,gy=my,run=false,lastMove=0,vis=false;
+  const col=()=>Math.random()<.6?'198,242,78':'139,123,255';
+  function start(){if(!run){run=true;requestAnimationFrame(tick)}}
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    mx=e.clientX;my=e.clientY;
+    if(!vis){gx=mx;gy=my;px=mx;py=my;vis=true}
+    const dx=mx-px,dy=my-py,sp=Math.hypot(dx,dy);
+    const n=Math.min(4,1+Math.floor(sp/16));
+    for(let i=0;i<n&&P.length<160;i++)P.push({x:mx+(Math.random()-.5)*6,y:my+(Math.random()-.5)*6,vx:dx*.05+(Math.random()-.5)*1.4,vy:dy*.05+(Math.random()-.5)*1.4-.15,l:1,r:1.5+Math.random()*3,c:col()});
+    if(sp>38&&R.length<6)R.push({x:mx,y:my,r:8,l:1});
+    px=mx;py=my;lastMove=performance.now();start();
+  },{passive:true});
+  addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return;
+    R.push({x:e.clientX,y:e.clientY,r:6,l:1},{x:e.clientX,y:e.clientY,r:2,l:1});
+    for(let i=0;i<22&&P.length<200;i++){const a=Math.random()*6.283,v=1.5+Math.random()*3.5;P.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,r:1.5+Math.random()*2.5,c:col()})}
+    lastMove=performance.now();start();
+  });
+  document.addEventListener('mouseleave',()=>{vis=false;mx=my=-200});
+  function tick(t){
+    x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';
+    gx+=(mx-gx)*.13;gy+=(my-gy)*.13;
+    if(vis){
+      const g=x.createRadialGradient(gx,gy,0,gx,gy,90);
+      g.addColorStop(0,'rgba(198,242,78,.16)');g.addColorStop(.5,'rgba(139,123,255,.08)');g.addColorStop(1,'rgba(139,123,255,0)');
+      x.fillStyle=g;x.beginPath();x.arc(gx,gy,90,0,6.283);x.fill();
+    }
+    for(let i=R.length-1;i>=0;i--){const q=R[i];q.r+=3.4;q.l-=.026;if(q.l<=0){R.splice(i,1);continue}
+      x.strokeStyle='rgba(198,242,78,'+(q.l*.35).toFixed(3)+')';x.lineWidth=1.5;x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.stroke();
+      x.strokeStyle='rgba(139,123,255,'+(q.l*.2).toFixed(3)+')';x.beginPath();x.arc(q.x,q.y,q.r*.72,0,6.283);x.stroke()}
+    for(let i=P.length-1;i>=0;i--){const q=P[i];q.x+=q.vx;q.y+=q.vy;q.vx*=.955;q.vy*=.955;q.l-=.021;if(q.l<=0){P.splice(i,1);continue}
+      const rr=q.r*(.4+q.l*.9),g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*3);
+      g.addColorStop(0,'rgba('+q.c+','+(q.l*.8).toFixed(3)+')');g.addColorStop(1,'rgba('+q.c+',0)');
+      x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,rr*3,0,6.283);x.fill()}
+    const idle=t-lastMove>2200&&!P.length&&!R.length;
+    if(idle){x.clearRect(0,0,w,h);run=false;return}
+    requestAnimationFrame(tick);
+  }
+})();
 const mb=document.getElementById('mb'),mm=document.getElementById('mm');
 mb.addEventListener('click',()=>{const o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'});
 mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');mb.textContent='☰';mb.setAttribute('aria-expanded',false)}));
